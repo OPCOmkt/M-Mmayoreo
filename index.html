@@ -281,54 +281,54 @@
         </div>
     </footer>
 
-    <!-- INTERFAZ DEL CARRITO (Slide-over lateral derecho, optimizado para móvil) -->
+    <!-- INTERFAZ DEL CARRITO (Slide-over lateral derecho, con responsividad optimizada contra cortes) -->
     <div id="cart-sidebar" class="fixed inset-0 z-50 overflow-hidden hidden" aria-labelledby="slide-over-title" role="dialog" aria-modal="true">
         <div class="absolute inset-0 overflow-hidden">
             <!-- Fondo oscuro traslúcido -->
-            <div id="cart-overlay" onclick="toggleCart(false)" class="absolute inset-0 bg-gray-900 bg-opacity-50 transition-opacity duration-300 opacity-0"></div>
+            <div id="cart-overlay" onclick="toggleCart(false)" class="absolute inset-0 bg-gray-900/60 backdrop-blur-xs transition-opacity duration-300 opacity-0"></div>
 
-            <div class="pointer-events-none id-cart-container fixed inset-y-0 right-0 flex max-w-full pl-10 sm:pl-16">
-                <!-- Panel del carrito -->
-                <div class="pointer-events-auto w-screen max-w-md transform transition-transform duration-300 translate-x-full" id="cart-panel">
+            <div class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full pl-0 sm:pl-10">
+                <!-- Panel del carrito - Ajuste de ancho y prevención de desborde -->
+                <div class="pointer-events-auto w-screen max-w-full sm:max-w-md md:max-w-lg transform transition-transform duration-300 translate-x-full" id="cart-panel">
                     <div class="flex h-full flex-col bg-white shadow-2xl">
                         <!-- Cabecera Carrito -->
-                        <div class="flex items-center justify-between px-4 py-6 sm:px-6 border-b border-gray-100">
+                        <div class="flex items-center justify-between px-4 py-5 sm:px-6 border-b border-gray-100 flex-shrink-0">
                             <div class="flex items-center gap-2">
                                 <i class="fa-solid fa-bag-shopping text-rosegold text-xl"></i>
-                                <h2 class="text-lg font-medium text-gray-900" id="slide-over-title">Tu Pedido</h2>
+                                <h2 class="text-base sm:text-lg font-bold text-gray-900" id="slide-over-title">Tu Pedido</h2>
                             </div>
-                            <button onclick="toggleCart(false)" class="text-gray-400 hover:text-gray-500 p-2">
+                            <button onclick="toggleCart(false)" class="text-gray-400 hover:text-gray-600 p-2 rounded-full hover:bg-gray-100 transition-colors">
                                 <span class="sr-only">Cerrar carrito</span>
                                 <i class="fa-solid fa-xmark text-xl"></i>
                             </button>
                         </div>
 
                         <!-- Indicador/Barra de progreso de Mayoreo -->
-                        <div id="wholesale-progress-container" class="bg-cream px-4 py-3 sm:px-6 border-b border-rosegold-light/30">
+                        <div id="wholesale-progress-container" class="bg-cream px-4 py-3 sm:px-6 border-b border-rosegold-light/30 flex-shrink-0">
                             <!-- Se actualizará con JS -->
                         </div>
 
-                        <!-- Lista de productos en Carrito -->
-                        <div class="flex-1 overflow-y-auto py-4 px-4 sm:px-6">
+                        <!-- Lista de productos en Carrito (Área con scroll) -->
+                        <div class="flex-1 overflow-y-auto py-4 px-3 sm:px-6">
                             <div id="cart-items-list" class="space-y-4">
-                                <!-- Dinámico -->
+                                <!-- Se renderiza dinámicamente -->
                             </div>
                         </div>
 
-                        <!-- Resumen y Checkout -->
-                        <div class="border-t border-gray-100 py-6 px-4 sm:px-6 bg-stone-50">
-                            <div class="space-y-2">
-                                <div class="flex justify-between text-xs text-gray-500">
+                        <!-- Resumen y Checkout (Fijo abajo) -->
+                        <div class="border-t border-gray-100 py-5 px-4 sm:px-6 bg-stone-50 flex-shrink-0">
+                            <div class="space-y-2.5">
+                                <div class="flex justify-between text-xs sm:text-sm text-gray-500">
                                     <span>Total de artículos:</span>
-                                    <span id="cart-summary-qty" class="font-semibold">0 piezas</span>
+                                    <span id="cart-summary-qty" class="font-semibold text-gray-800">0 piezas</span>
                                 </div>
-                                <div class="flex justify-between text-xs text-gray-500">
+                                <div class="flex justify-between text-xs sm:text-sm text-gray-500">
                                     <span>Tipo de Precio Aplicado:</span>
                                     <span id="cart-summary-tier" class="font-bold text-rosegold-dark">Menudeo</span>
                                 </div>
-                                <div class="flex justify-between text-base font-bold text-gray-900 pt-2 border-t border-gray-200/60">
+                                <div class="flex justify-between text-base sm:text-lg font-bold text-gray-900 pt-2 border-t border-gray-200">
                                     <span>Total Estimado:</span>
-                                    <span id="cart-summary-total" class="text-rosegold-dark text-lg">$0.00 MXN</span>
+                                    <span id="cart-summary-total" class="text-rosegold-dark text-lg sm:text-xl font-extrabold">$0.00 MXN</span>
                                 </div>
                             </div>
                             
@@ -336,12 +336,12 @@
                                 El costo final y los detalles de envío serán validados con una asesora por WhatsApp.
                             </p>
 
-                            <div class="mt-4">
-                                <button onclick="sendOrder()" class="w-full bg-rose-gradient text-white py-3 px-4 rounded-xl font-medium shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 active:scale-95">
+                            <div class="mt-4 space-y-2">
+                                <button onclick="sendOrder()" class="w-full bg-rose-gradient text-white py-3.5 px-4 rounded-xl text-sm font-semibold shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 active:scale-98">
                                     <i class="fa-brands fa-whatsapp text-lg"></i>
                                     Enviar Pedido por WhatsApp
                                 </button>
-                                <button onclick="toggleCart(false)" class="w-full mt-2 text-center text-xs text-gray-500 hover:text-rosegold py-2 transition-colors">
+                                <button onclick="toggleCart(false)" class="w-full text-center text-xs text-gray-500 hover:text-rosegold py-2 transition-colors font-medium">
                                     Seguir Comprando
                                 </button>
                             </div>
@@ -352,7 +352,7 @@
         </div>
     </div>
 
-    <!-- NOTIFICACIÓN TOAST PERSONALIZADA (Reemplazo para alert()) -->
+    <!-- NOTIFICACIÓN TOAST PERSONALIZADA -->
     <div id="toast-notification" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 z-50 bg-gray-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center justify-between transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none max-w-sm">
         <div class="flex items-center gap-2">
             <i class="fa-solid fa-circle-check text-green-400 text-lg"></i>
@@ -709,7 +709,7 @@
             return getCartTotalQuantity() >= wholesaleMinQuantity;
         }
 
-        // ACTUALIZAR INTERFAZ DEL CARRITO
+        // ACTUALIZAR INTERFAZ DEL CARRITO (Reconstruido para Legibilidad Premium en Todo Dispositivo)
         function updateCartUI() {
             const cartCountElement = document.getElementById('cart-count');
             const cartItemsList = document.getElementById('cart-items-list');
@@ -726,17 +726,17 @@
             
             if (wholesaleApplied) {
                 activePriceTierText.textContent = "¡MAYOREO ACTIVADO! 🎉";
-                activePriceTierText.className = "font-extrabold text-green-600 animate-pulse";
+                activePriceTierText.className = "font-extrabold text-green-600 animate-pulse text-sm sm:text-base";
             } else {
                 activePriceTierText.textContent = "Menudeo";
-                activePriceTierText.className = "font-bold text-rosegold-dark";
+                activePriceTierText.className = "font-bold text-rosegold-dark text-sm sm:text-base";
             }
 
             // Barra de Progreso de Mayoreo
             if (totalQty === 0) {
                 progressContainer.innerHTML = `
                     <div class="text-center py-1">
-                        <p class="text-xs text-gray-500 font-medium">Tu carrito está vacío.</p>
+                        <p class="text-xs text-gray-500 font-semibold">Tu carrito está vacío.</p>
                         <p class="text-[10px] text-gray-400 mt-0.5">Agrega productos para cotizar tu compra.</p>
                     </div>
                 `;
@@ -750,7 +750,7 @@
                         <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
                             <div class="bg-green-500 h-full w-full rounded-full"></div>
                         </div>
-                        <p class="text-[9px] text-gray-500 text-center mt-1">¡Estás ahorrando al máximo en cada producto! 🛍️</p>
+                        <p class="text-[9px] text-gray-500 text-center mt-1 font-medium">¡Estás ahorrando al máximo en cada producto! 🛍️</p>
                     </div>
                 `;
             } else {
@@ -758,14 +758,14 @@
                 const percent = Math.min((totalQty / wholesaleMinQuantity) * 100, 100);
                 progressContainer.innerHTML = `
                     <div class="space-y-1">
-                        <div class="flex justify-between text-xs font-medium text-gray-700">
+                        <div class="flex justify-between text-xs font-semibold text-gray-700">
                             <span>Faltan <strong class="text-rosegold">${remaining} piezas</strong> para precio de Mayoreo</span>
                             <span>${Math.round(percent)}%</span>
                         </div>
-                        <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
+                        <div class="w-full bg-gray-200 h-2.5 rounded-full overflow-hidden">
                             <div class="bg-rose-gradient h-full rounded-full transition-all duration-300" style="width: ${percent}%"></div>
                         </div>
-                        <p class="text-[9px] text-gray-400 mt-1">Lleva un mínimo de 6 artículos (pueden ser de categorías distintas).</p>
+                        <p class="text-[9px] text-gray-500 mt-1 font-medium">Lleva un mínimo de 6 artículos (pueden ser de categorías distintas).</p>
                     </div>
                 `;
             }
@@ -776,9 +776,9 @@
             if (cart.length === 0) {
                 cartItemsList.innerHTML = `
                     <div class="flex flex-col items-center justify-center py-12 text-center text-gray-400 space-y-3">
-                        <i class="fa-solid fa-cart-shopping text-4xl text-gray-200"></i>
+                        <i class="fa-solid fa-cart-shopping text-5xl text-gray-200"></i>
                         <p class="text-sm">No has agregado artículos todavía.</p>
-                        <button onclick="toggleCart(false)" class="text-xs bg-rosegold-light/40 hover:bg-rosegold-light text-rosegold-dark px-4 py-2 rounded-xl transition-colors">
+                        <button onclick="toggleCart(false)" class="text-xs bg-rosegold-light/40 hover:bg-rosegold-light text-rosegold-dark px-4 py-2.5 rounded-xl transition-colors font-semibold">
                             Explorar catálogo
                         </button>
                     </div>
@@ -795,38 +795,41 @@
                 calculatedTotal += itemTotal;
 
                 const cartItemRow = document.createElement('div');
-                cartItemRow.className = "flex items-center gap-3 p-3 bg-cream border border-rosegold-light/20 rounded-xl relative";
+                // Estilo ampliado con padding cómodo y bordes estéticos
+                cartItemRow.className = "flex items-center gap-3 sm:gap-4 p-4 bg-cream border border-rosegold-light/25 rounded-2xl relative shadow-xs hover:border-rosegold-light/50 transition-colors";
 
                 cartItemRow.innerHTML = `
-                    <!-- Miniatura SVG -->
-                    <div class="h-14 w-14 bg-white rounded-lg flex items-center justify-center border border-gray-100 flex-shrink-0 text-rosegold">
-                        <svg viewBox="0 0 100 100" class="w-4/5 h-4/5">
+                    <!-- Miniatura SVG más grande y distinguible -->
+                    <div class="h-16 w-16 sm:h-20 sm:w-20 bg-white rounded-xl flex items-center justify-center border border-gray-100 flex-shrink-0 text-rosegold p-1.5 shadow-2xs">
+                        <svg viewBox="0 0 100 100" class="w-full h-full">
                             ${item.product.svgIcon}
                         </svg>
                     </div>
 
-                    <!-- Info -->
-                    <div class="flex-1 min-w-0">
-                        <h4 class="text-xs font-bold text-gray-800 truncate">${item.product.name}</h4>
-                        <p class="text-[10px] text-gray-400">${item.product.color}</p>
-                        <div class="flex items-center gap-2 mt-1">
-                            <span class="text-xs font-semibold text-gray-700">$${priceToApply}.00</span>
-                            <span class="text-[9px] text-gray-400">c/u (${wholesaleApplied ? 'Mayoreo' : 'Menudeo'})</span>
+                    <!-- Info ampliada (para evitar recortes extremos de nombres) -->
+                    <div class="flex-1 min-w-0 pr-6">
+                        <h4 class="text-xs sm:text-sm font-bold text-gray-800 leading-tight truncate sm:whitespace-normal sm:line-clamp-2">${item.product.name}</h4>
+                        <p class="text-[10px] sm:text-xs text-gray-400 mt-0.5 font-medium">${item.product.color}</p>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+                            <span class="text-xs sm:text-sm font-bold text-rosegold-dark">$${priceToApply}.00</span>
+                            <span class="text-[9px] sm:text-[10px] text-gray-500 bg-white px-1.5 py-0.5 rounded border border-gray-200">
+                                c/u (${wholesaleApplied ? 'Mayoreo' : 'Menudeo'})
+                            </span>
                         </div>
                     </div>
 
-                    <!-- Controles de Cantidad -->
-                    <div class="flex flex-col items-end justify-between h-full gap-2">
-                        <button onclick="updateQuantity(${item.product.id}, -${item.quantity})" class="text-gray-400 hover:text-red-500 absolute top-2 right-2 p-1" title="Eliminar de carrito">
-                            <i class="fa-solid fa-trash-can text-xs"></i>
+                    <!-- Controles de Cantidad con Excelente Target Táctil -->
+                    <div class="flex flex-col items-end justify-between h-full min-h-[64px] sm:min-h-[80px] flex-shrink-0">
+                        <button onclick="updateQuantity(${item.product.id}, -${item.quantity})" class="text-gray-400 hover:text-red-500 p-1.5 transition-colors absolute top-2 right-2" title="Eliminar de carrito">
+                            <i class="fa-solid fa-trash-can text-xs sm:text-sm"></i>
                         </button>
                         
-                        <div class="flex items-center border border-gray-200 rounded-lg bg-white overflow-hidden mt-4">
-                            <button onclick="updateQuantity(${item.product.id}, -1)" class="px-2 py-1 text-xs text-gray-500 hover:bg-gray-100 transition-colors">
+                        <div class="flex items-center border border-gray-200 rounded-xl bg-white overflow-hidden shadow-2xs mt-auto">
+                            <button onclick="updateQuantity(${item.product.id}, -1)" class="px-2 sm:px-2.5 py-1.5 text-xs text-gray-500 hover:bg-gray-100 active:bg-gray-200 transition-colors">
                                 <i class="fa-solid fa-minus"></i>
                             </button>
-                            <span class="px-3 py-1 text-xs font-bold text-gray-800 bg-stone-50">${item.quantity}</span>
-                            <button onclick="updateQuantity(${item.product.id}, 1)" class="px-2 py-1 text-xs text-gray-500 hover:bg-gray-100 transition-colors">
+                            <span class="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-bold text-gray-800 bg-stone-50 min-w-[20px] text-center">${item.quantity}</span>
+                            <button onclick="updateQuantity(${item.product.id}, 1)" class="px-2 sm:px-2.5 py-1.5 text-xs text-gray-500 hover:bg-gray-100 active:bg-gray-200 transition-colors">
                                 <i class="fa-solid fa-plus"></i>
                             </button>
                         </div>
