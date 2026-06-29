@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M&M Mayoreo | Tienda en Línea</title>
+    <!-- Tailwind CSS para Estilos Modernos y Responsivos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display para títulos y Montserrat para contenido -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome para Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        rosegold: {
+                            light: '#f3e1dc',
+                            DEFAULT: '#b76e79',
+                            dark: '#8c4f5a',
+                            gold: '#e0a996'
+                        },
+                        cream: '#fffbf9',
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados para scroll suave y estética refinada */
+        body {
+            background-color: #fffbf9;
+            color: #2d2d2d;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Ocultar barra de scroll para categorías en móvil */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Efecto de degradado Oro Rosa */
+        .bg-rose-gradient {
+            background: linear-gradient(135deg, #e0a996 0%, #b76e79 50%, #8c4f5a 100%);
+        }
+        .text-rose-gradient {
+            background: linear-gradient(135deg, #e0a996 0%, #b76e79 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- Notificación de Envío / Promoción -->
+    <div class="bg-rose-gradient text-white text-xs py-2 px-4 text-center font-medium tracking-wider">
+        ✨ ¡PRECIOS DE MAYOREO AUTOMÁTICOS AL LLEVAR 6 O MÁS PIEZAS! ✨
+    </div>
+
+    <!-- CABECERA (Header) -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-rosegold-light/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Redes Sociales (Desktop) -->
+            <div class="hidden md:flex items-center space-x-4">
+                <a href="https://www.facebook.com/mayoreo.13?mibextid=wwXIfr&rdid=RkpJRge7qZ0n9x8z&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F17oxatnmtq%2F%3Fmibextid%3DwwXIfr#" target="_blank" class="text-gray-500 hover:text-rosegold transition-colors duration-200">
+                    <i class="fab fa-facebook text-xl"></i>
+                    <span class="text-xs ml-1 font-medium">M&M Mayoreo</span>
+                </a>
+            </div>
+
+            <!-- LOGOTIPO (Basado en tu imagen mmmayoreo.jpeg) -->
+            <a href="#" class="flex flex-col items-center justify-center mx-auto md:mx-0">
+                <div class="flex items-center justify-center h-10 w-28">
+                    <!-- Representación SVG estilizada del logo con el arco, vestido, zapato, etc. -->
+                    <svg viewBox="0 0 200 120" class="h-12 w-auto" style="stroke: #b76e79; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round;">
+                        <!-- Arco de fondo -->
+                        <path d="M45,70 A55,55 0 0,1 155,70" style="opacity: 0.5;" />
+                        <!-- Vestido central -->
+                        <path d="M90,30 L110,30 C105,40 100,45 105,65 C110,85 125,95 125,95 L75,95 C75,95 90,85 95,65 C100,45 95,40 90,30 Z" />
+                        <path d="M90,30 Q100,38 110,30" />
+                        <!-- Tacón alto (Izquierda) -->
+                        <path d="M40,55 L42,95 L50,95 L53,90 L75,90 Q85,90 90,95 L45,95 Q40,95 40,55 Z" />
+                        <!-- Collar (Derecha centro) -->
+                        <path d="M110,30 A15,15 0 0,0 140,30" />
+                        <circle cx="125" cy="46" r="3" />
+                        <!-- Anillo (Derecha arriba) -->
+                        <circle cx="148" cy="40" r="8" />
+                        <polygon points="144,30 152,30 148,34" />
+                        <!-- Bolsa (Derecha abajo) -->
+                        <rect x="115" y="65" width="40" height="30" rx="3" />
+                        <path d="M125,65 A10,10 0 0,1 145,65" />
+                        <circle cx="125" cy="72" r="1.5" />
+                        <circle cx="145" cy="72" r="1.5" />
+                    </svg>
+                </div>
+                <div class="text-center -mt-1">
+                    <span class="font-serif text-lg tracking-[0.25em] font-semibold text-gray-800 leading-none">M&M</span>
+                    <span class="block font-sans text-[8px] tracking-[0.4em] text-rosegold font-bold uppercase leading-none">MAYOREO</span>
+                </div>
+            </a>
+
+            <!-- Carrito e Iconos de Acción -->
+            <div class="flex items-center space-x-4">
+                <!-- Facebook móvil -->
+                <a href="https://www.facebook.com/mayoreo.13?mibextid=wwXIfr&rdid=RkpJRge7qZ0n9x8z&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F17oxatnmtq%2F%3Fmibextid%3DwwXIfr#" target="_blank" class="md:hidden text-gray-500 hover:text-rosegold p-2">
+                    <i class="fab fa-facebook text-xl"></i>
+                </a>
+                
+                <!-- Botón Carrito -->
+                <button onclick="toggleCart(true)" class="relative p-2 text-gray-700 hover:text-rosegold transition-colors focus:outline-none">
+                    <i class="fa-solid fa-bag-shopping text-2xl"></i>
+                    <span id="cart-count" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white transform translate-x-1/3 -translate-y-1/3 bg-rosegold rounded-full">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- BANNER DE BIENVENIDA / HERO SECTION -->
+    <section class="relative bg-cream overflow-hidden border-b border-rosegold-light/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="flex-1 text-center md:text-left space-y-4">
+                <span class="inline-block text-xs uppercase tracking-[0.2em] font-semibold text-rosegold bg-rosegold-light/40 px-3 py-1 rounded-full">Boutique & Accesorios</span>
+                <h1 class="font-serif text-3xl sm:text-5xl text-gray-800 leading-tight">
+                    El detalle perfecto a precios increíbles
+                </h1>
+                <p class="text-gray-600 max-w-lg text-sm sm:text-base">
+                    M&M Mayoreo te ofrece lo mejor en moda, bolsas, calzado y joyería fina. Compra para ti (menudeo) o inicia tu negocio con nuestros precios especiales de mayoreo.
+                </p>
+                <!-- Indicador de Mayoreo -->
+                <div class="bg-white p-4 rounded-xl border border-rosegold-light/40 shadow-sm max-w-md inline-block">
+                    <div class="flex items-center space-x-3 text-left">
+                        <div class="bg-rosegold/10 text-rosegold p-3 rounded-full">
+                            <i class="fa-solid fa-tags text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 text-sm">¿Cómo obtener precio de Mayoreo?</h4>
+                            <p class="text-xs text-gray-500">Agrega un mínimo de <strong class="text-rosegold">6 artículos</strong> de cualquier categoría a tu carrito y el descuento se aplicará automáticamente.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Imagen Decorativa Representativa de la tienda (Estilo collage elegante) -->
+            <div class="flex-1 w-full max-w-sm md:max-w-md">
+                <div class="relative aspect-square rounded-2xl overflow-hidden shadow-xl border-4 border-white">
+                    <div class="absolute inset-0 bg-rose-gradient opacity-15"></div>
+                    <!-- SVG Ilustrativo de Moda Premium -->
+                    <svg viewBox="0 0 400 400" class="w-full h-full bg-stone-50">
+                        <defs>
+                            <linearGradient id="roseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#e0a996" />
+                                <stop offset="100%" stop-color="#b76e79" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Fondo abstracto -->
+                        <circle cx="200" cy="200" r="160" fill="#fff5f2" />
+                        <path d="M 120,80 Q 200,40 280,100 T 260,300 T 100,240 Z" fill="url(#roseGrad)" opacity="0.1" />
+                        <!-- Unos aretes y pulsera finos dibujados -->
+                        <g transform="translate(140, 100)" stroke="url(#roseGrad)" stroke-width="3" fill="none">
+                            <!-- Cadena colgando elegantemente -->
+                            <path d="M 10,20 Q 60,110 110,20" />
+                            <circle cx="60" cy="72" r="8" fill="url(#roseGrad)" />
+                            <circle cx="60" cy="72" r="14" />
+                        </g>
+                        <!-- Bolso icónico estilizado -->
+                        <g transform="translate(150, 200)" stroke="#8c4f5a" stroke-width="2.5" fill="none">
+                            <path d="M 20,40 L 80,40 L 90,90 L 10,90 Z" fill="#fff" />
+                            <path d="M 35,40 A 15,15 0 0,1 65,40" />
+                            <path d="M 10,40 Q 50,20 90,40" stroke="url(#roseGrad)" stroke-width="1.5" />
+                        </g>
+                        <!-- Texto decorativo -->
+                        <text x="200" y="340" text-anchor="middle" font-family="Playfair Display" font-size="20" fill="#8c4f5a" font-weight="bold">Colección 2026</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORÍAS (Barra Deslizable en Móvil / Cuadrícula en Desktop) -->
+    <section class="sticky top-20 z-30 bg-white border-b border-gray-100 py-4 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between mb-2">
+                <h3 class="text-xs uppercase tracking-[0.2em] font-semibold text-gray-400">Filtrar por categoría</h3>
+                <span id="items-indicator" class="text-xs text-rosegold font-medium">Mostrando todos los productos</span>
+            </div>
+            
+            <!-- Carrusel de categorías con scroll horizontal fluido -->
+            <div id="category-container" class="flex overflow-x-auto space-x-3 pb-2 pt-1 no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
+                <!-- Se generará dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- LISTADO DE PRODUCTOS -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+                <h2 class="font-serif text-2xl text-gray-800">Nuestros Artículos</h2>
+                <p class="text-xs text-gray-500 mt-1">Selecciona los productos que deseas añadir a tu cotización de compra.</p>
+            </div>
+            <!-- Toggle de Precios Informativo -->
+            <div class="bg-rosegold-light/20 px-3 py-2 rounded-lg flex items-center justify-between text-xs text-gray-700">
+                <span>🟢 Mostrando precios de <strong class="text-rosegold-dark">Menudeo</strong> y <strong class="text-rosegold-dark">Mayoreo</strong></span>
+            </div>
+        </div>
+
+        <!-- Grid de productos -->
+        <div id="products-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+            <!-- Se generará dinámicamente con JS -->
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-zinc-900 text-stone-300 pt-12 pb-8 border-t border-rosegold-dark/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Columna 1: Marca -->
+            <div class="space-y-4">
+                <div class="flex flex-col">
+                    <span class="font-serif text-2xl tracking-[0.2em] font-semibold text-white leading-none">M&M</span>
+                    <span class="block font-sans text-xs tracking-[0.4em] text-rosegold font-bold uppercase mt-1">MAYOREO</span>
+                </div>
+                <p class="text-xs text-stone-400 leading-relaxed">
+                    Ofrecemos accesorios, joyería fina, calzado, bolsas y ropa al mejor precio del mercado para uso personal o para tu negocio. Envío seguro a nivel nacional.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="https://www.facebook.com/mayoreo.13?mibextid=wwXIfr&rdid=RkpJRge7qZ0n9x8z&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F17oxatnmtq%2F%3Fmibextid%3DwwXIfr#" target="_blank" class="text-rosegold hover:text-white transition-colors">
+                        <i class="fab fa-facebook text-2xl"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Columna 2: Reglas de Mayoreo -->
+            <div class="space-y-4">
+                <h4 class="font-serif text-lg text-white font-medium">Información de Venta</h4>
+                <ul class="text-xs space-y-2 text-stone-400">
+                    <li class="flex items-start gap-2">
+                        <i class="fa-solid fa-circle-check text-rosegold mt-0.5"></i>
+                        <span><strong>Menudeo:</strong> Desde 1 pieza a precio regular.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fa-solid fa-circle-check text-rosegold mt-0.5"></i>
+                        <span><strong>Mayoreo:</strong> Desbloquea el precio de mayoreo automáticamente llevando un mínimo de 6 artículos del catálogo.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fa-solid fa-circle-check text-rosegold mt-0.5"></i>
+                        <span><strong>Pedidos:</strong> Todo pedido se confirma vía WhatsApp para coordinar el método de pago y el envío idóneo para ti.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Columna 3: Contacto -->
+            <div class="space-y-4">
+                <h4 class="font-serif text-lg text-white font-medium">Contacto</h4>
+                <ul class="text-xs space-y-3 text-stone-400">
+                    <li class="flex items-center gap-3">
+                        <i class="fa-brands fa-whatsapp text-lg text-green-500"></i>
+                        <span>Confirmación rápida por WhatsApp</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-truck-fast text-lg text-rosegold"></i>
+                        <span>Envíos seguros a todo México</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot text-lg text-red-400 mt-0.5"></i>
+                        <span>Ventas en tienda física y envíos directos</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-6 border-t border-zinc-800 text-center text-[10px] text-stone-500">
+            &copy; 2026 M&M Mayoreo. Todos los derechos reservados. Diseñado para impulsar tu negocio de moda.
+        </div>
+    </footer>
+
+    <!-- INTERFAZ DEL CARRITO (Slide-over lateral derecho, optimizado para móvil) -->
+    <div id="cart-sidebar" class="fixed inset-0 z-50 overflow-hidden hidden" aria-labelledby="slide-over-title" role="dialog" aria-modal="true">
+        <div class="absolute inset-0 overflow-hidden">
+            <!-- Fondo oscuro traslúcido -->
+            <div id="cart-overlay" onclick="toggleCart(false)" class="absolute inset-0 bg-gray-900 bg-opacity-50 transition-opacity duration-300 opacity-0"></div>
+
+            <div class="pointer-events-none id-cart-container fixed inset-y-0 right-0 flex max-w-full pl-10 sm:pl-16">
+                <!-- Panel del carrito -->
+                <div class="pointer-events-auto w-screen max-w-md transform transition-transform duration-300 translate-x-full" id="cart-panel">
+                    <div class="flex h-full flex-col bg-white shadow-2xl">
+                        <!-- Cabecera Carrito -->
+                        <div class="flex items-center justify-between px-4 py-6 sm:px-6 border-b border-gray-100">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-bag-shopping text-rosegold text-xl"></i>
+                                <h2 class="text-lg font-medium text-gray-900" id="slide-over-title">Tu Pedido</h2>
+                            </div>
+                            <button onclick="toggleCart(false)" class="text-gray-400 hover:text-gray-500 p-2">
+                                <span class="sr-only">Cerrar carrito</span>
+                                <i class="fa-solid fa-xmark text-xl"></i>
+                            </button>
+                        </div>
+
+                        <!-- Indicador/Barra de progreso de Mayoreo -->
+                        <div id="wholesale-progress-container" class="bg-cream px-4 py-3 sm:px-6 border-b border-rosegold-light/30">
+                            <!-- Se actualizará con JS -->
+                        </div>
+
+                        <!-- Lista de productos en Carrito -->
+                        <div class="flex-1 overflow-y-auto py-4 px-4 sm:px-6">
+                            <div id="cart-items-list" class="space-y-4">
+                                <!-- Dinámico -->
+                            </div>
+                        </div>
+
+                        <!-- Resumen y Checkout -->
+                        <div class="border-t border-gray-100 py-6 px-4 sm:px-6 bg-stone-50">
+                            <div class="space-y-2">
+                                <div class="flex justify-between text-xs text-gray-500">
+                                    <span>Total de artículos:</span>
+                                    <span id="cart-summary-qty" class="font-semibold">0 piezas</span>
+                                </div>
+                                <div class="flex justify-between text-xs text-gray-500">
+                                    <span>Tipo de Precio Aplicado:</span>
+                                    <span id="cart-summary-tier" class="font-bold text-rosegold-dark">Menudeo</span>
+                                </div>
+                                <div class="flex justify-between text-base font-bold text-gray-900 pt-2 border-t border-gray-200/60">
+                                    <span>Total Estimado:</span>
+                                    <span id="cart-summary-total" class="text-rosegold-dark text-lg">$0.00 MXN</span>
+                                </div>
+                            </div>
+                            
+                            <p class="mt-2 text-[10px] text-gray-400 text-center">
+                                El costo final y los detalles de envío serán validados con una asesora por WhatsApp.
+                            </p>
+
+                            <div class="mt-4">
+                                <button onclick="sendOrder()" class="w-full bg-rose-gradient text-white py-3 px-4 rounded-xl font-medium shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 active:scale-95">
+                                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                                    Enviar Pedido por WhatsApp
+                                </button>
+                                <button onclick="toggleCart(false)" class="w-full mt-2 text-center text-xs text-gray-500 hover:text-rosegold py-2 transition-colors">
+                                    Seguir Comprando
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICACIÓN TOAST PERSONALIZADA (Reemplazo para alert()) -->
+    <div id="toast-notification" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 z-50 bg-gray-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center justify-between transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none max-w-sm">
+        <div class="flex items-center gap-2">
+            <i class="fa-solid fa-circle-check text-green-400 text-lg"></i>
+            <span id="toast-message" class="text-xs font-medium">Producto agregado con éxito</span>
+        </div>
+        <button onclick="hideToast()" class="text-gray-400 hover:text-white p-1">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <!-- SCRIPT DE LOGICA DE NEGOCIO -->
+    <script>
+        // Catálogo de Productos Completo (con imágenes en SVG integrados para evitar enlaces rotos)
+        const products = [
+            // ARETES
+            {
+                id: 1,
+                name: "Aretes Huggies Cruz de Plata",
+                category: "aretes",
+                retailPrice: 150,
+                wholesalePrice: 95,
+                color: "Chapa de Oro de 18k",
+                svgIcon: `<g stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round">
+                            <circle cx="50" cy="40" r="18" stroke-dasharray="100 20" />
+                            <path d="M 50,58 L 50,85 M 40,68 L 60,68" />
+                          </g>`
+            },
+            {
+                id: 2,
+                name: "Arracadas Lisas Rose Gold Medium",
+                category: "aretes",
+                retailPrice: 180,
+                wholesalePrice: 110,
+                color: "Oro Rosa",
+                svgIcon: `<g stroke="currentColor" stroke-width="3" fill="none">
+                            <circle cx="50" cy="50" r="25" />
+                            <circle cx="50" cy="50" r="21" style="opacity: 0.5" />
+                          </g>`
+            },
+            // CADENAS
+            {
+                id: 3,
+                name: "Gargantilla de Eslabones Clásica",
+                category: "cadenas",
+                retailPrice: 280,
+                wholesalePrice: 165,
+                color: "Dorado Brillante",
+                svgIcon: `<g stroke="currentColor" stroke-width="2" fill="none">
+                            <path d="M 20,40 Q 50,80 80,40" stroke-width="3" />
+                            <ellipse cx="50" cy="65" rx="8" ry="12" />
+                            <ellipse cx="50" cy="80" rx="4" ry="6" />
+                          </g>`
+            },
+            {
+                id: 4,
+                name: "Collar Sol y Luna Dueto Amigos",
+                category: "cadenas",
+                retailPrice: 220,
+                wholesalePrice: 135,
+                color: "Plata .925",
+                svgIcon: `<g stroke="currentColor" stroke-width="2" fill="none">
+                            <path d="M 25,35 Q 50,75 75,35" />
+                            <circle cx="50" cy="60" r="12" fill="#fcfcfc" />
+                            <path d="M 50,48 A 12,12 0 0,0 62,60 Z" fill="currentColor" />
+                          </g>`
+            },
+            // PULSERAS
+            {
+                id: 5,
+                name: "Pulsera Ojo Turco Protector Azul",
+                category: "pulseras",
+                retailPrice: 110,
+                wholesalePrice: 65,
+                color: "Azul Cobalto / Oro",
+                svgIcon: `<g stroke="currentColor" stroke-width="2.5" fill="none">
+                            <ellipse cx="50" cy="50" rx="35" ry="10" />
+                            <circle cx="50" cy="50" r="8" fill="currentColor" />
+                            <circle cx="50" cy="50" r="3" fill="#fff" />
+                          </g>`
+            },
+            {
+                id: 6,
+                name: "Semanario Satinado Baño de Oro",
+                category: "pulseras",
+                retailPrice: 320,
+                wholesalePrice: 195,
+                color: "Oro Satinado",
+                svgIcon: `<g stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.8">
+                            <ellipse cx="50" cy="40" rx="30" ry="12" />
+                            <ellipse cx="50" cy="44" rx="30" ry="12" />
+                            <ellipse cx="50" cy="48" rx="30" ry="12" />
+                            <ellipse cx="50" cy="52" rx="30" ry="12" />
+                            <ellipse cx="50" cy="56" rx="30" ry="12" />
+                            <ellipse cx="50" cy="60" rx="30" ry="12" />
+                            <ellipse cx="50" cy="64" rx="30" ry="12" />
+                          </g>`
+            },
+            // BOLSAS
+            {
+                id: 7,
+                name: "Bolsa Tote de Mano Oxford",
+                category: "bolsas",
+                retailPrice: 450,
+                wholesalePrice: 290,
+                color: "Café Chocolate",
+                svgIcon: `<g stroke="currentColor" stroke-width="2" fill="none">
+                            <path d="M 25,40 L 75,40 L 85,85 L 15,85 Z" fill="currentColor" fill-opacity="0.1" />
+                            <path d="M 38,40 A 12,12 0 0,1 62,40" />
+                            <line x1="15" y1="55" x2="85" y2="55" />
+                          </g>`
+            },
+            {
+                id: 8,
+                name: "Cartera Elegante Cierre Dorado",
+                category: "bolsas",
+                retailPrice: 240,
+                wholesalePrice: 155,
+                color: "Rosa Palo",
+                svgIcon: `<g stroke="currentColor" stroke-width="2" fill="none">
+                            <rect x="20" y="35" width="60" height="40" rx="4" fill="currentColor" fill-opacity="0.1" />
+                            <path d="M 20,45 L 50,60 L 80,45" />
+                            <circle cx="50" cy="60" r="3" fill="currentColor" />
+                          </g>`
+            },
+            // ZAPATOS
+            {
+                id: 9,
+                name: "Zapatillas Clásicas Tacón Aguja",
+                category: "zapatos",
+                retailPrice: 580,
+                wholesalePrice: 380,
+                color: "Nude Mate",
+                svgIcon: `<g stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round">
+                            <path d="M 15,35 L 20,85 L 30,85 L 35,75 L 75,75 Q 85,75 90,85 L 25,85 Q 20,85 15,35 Z" fill="currentColor" fill-opacity="0.1" />
+                          </g>`
+            },
+            {
+                id: 10,
+                name: "Sandalias de Plataforma Cómodas",
+                category: "zapatos",
+                retailPrice: 390,
+                wholesalePrice: 260,
+                color: "Gris Plata",
+                svgIcon: `<g stroke="currentColor" stroke-width="2" fill="none">
+                            <path d="M 15,80 L 85,80 L 85,70 L 60,70 L 40,65 L 15,80 Z" fill="currentColor" fill-opacity="0.1" />
+                            <path d="M 25,65 Q 40,45 65,70" />
+                          </g>`
+            },
+            // PLAYERAS
+            {
+                id: 11,
+                name: "Playera Bordada M&M Algodón",
+                category: "playeras",
+                retailPrice: 220,
+                wholesalePrice: 140,
+                color: "Blanca Estampada",
+                svgIcon: `<g stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round">
+                            <path d="M 30,25 L 45,35 L 45,85 L 55,85 L 55,35 L 70,25" />
+                            <path d="M 30,25 L 40,15 L 60,15 L 70,25 L 60,25 A 10,10 0 0,1 40,25 Z" fill="currentColor" fill-opacity="0.1" />
+                            <text x="50" y="55" font-size="12" font-family="Playfair Display" text-anchor="middle" fill="currentColor" font-weight="bold">M</text>
+                          </g>`
+            },
+            {
+                id: 12,
+                name: "Playera Crop Rib Moda Casual",
+                category: "playeras",
+                retailPrice: 190,
+                wholesalePrice: 115,
+                color: "Negro Básico",
+                svgIcon: `<g stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round">
+                            <path d="M 25,30 L 35,40 L 35,65 L 65,65 L 65,40 L 75,30 L 62,20 L 38,20 Z" fill="currentColor" fill-opacity="0.1" />
+                            <line x1="35" y1="50" x2="65" y2="50" />
+                          </g>`
+            },
+            // TENIS
+            {
+                id: 13,
+                name: "Tenis Retro Blancos Urbanos",
+                category: "tenis",
+                retailPrice: 650,
+                wholesalePrice: 450,
+                color: "Blanco / Detalles Rosa",
+                svgIcon: `<g stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round">
+                            <path d="M 15,75 L 85,75 L 80,45 L 50,45 L 30,60 L 15,75 Z" fill="currentColor" fill-opacity="0.1" />
+                            <path d="M 50,45 Q 40,55 35,75" />
+                            <line x1="55" y1="52" x2="65" y2="58" />
+                            <line x1="60" y1="48" x2="70" y2="54" />
+                          </g>`
+            },
+            {
+                id: 14,
+                name: "Tenis Deportivos Ligereza Pro",
+                category: "tenis",
+                retailPrice: 720,
+                wholesalePrice: 495,
+                color: "Negro / Suela Antiderrapante",
+                svgIcon: `<g stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round">
+                            <path d="M 15,75 Q 50,80 85,75 L 75,50 L 45,55 L 25,65 Z" fill="currentColor" fill-opacity="0.1" />
+                            <path d="M 15,75 L 85,75" stroke-width="3" />
+                          </g>`
+            }
+        ];
+
+        // Categorías disponibles
+        const categories = [
+            { id: 'todos', name: 'Todos los Artículos', icon: 'fa-box-open' },
+            { id: 'aretes', name: 'Aretes', icon: 'fa-gem' },
+            { id: 'cadenas', name: 'Cadenas', icon: 'fa-link' },
+            { id: 'pulseras', name: 'Pulseras', icon: 'fa-hand-dots' },
+            { id: 'bolsas', name: 'Bolsas', icon: 'fa-bag-shopping' },
+            { id: 'zapatos', name: 'Zapatos', icon: 'fa-shoe-prints' },
+            { id: 'playeras', name: 'Playeras', icon: 'fa-shirt' },
+            { id: 'tenis', name: 'Tenis', icon: 'fa-square-check' }
+        ];
+
+        // Estado de la Aplicación
+        let cart = [];
+        let activeCategory = 'todos';
+        const wholesaleMinQuantity = 6; // Cantidad mínima para activar precio mayoreo en el carrito
+
+        // Inicializar Aplicación al Cargar el DOM
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCategories();
+            renderProducts();
+            updateCartUI();
+        });
+
+        // Renderizar Categorías en la Barra Deslizable
+        function renderCategories() {
+            const container = document.getElementById('category-container');
+            container.innerHTML = '';
+
+            categories.forEach(category => {
+                const isActive = category.id === activeCategory;
+                const button = document.createElement('button');
+                button.className = `flex items-center space-x-2 px-4 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-300 ${
+                    isActive 
+                    ? 'bg-rose-gradient text-white shadow-md scale-105' 
+                    : 'bg-stone-100 hover:bg-rosegold-light/30 text-gray-700'
+                }`;
+                
+                button.innerHTML = `
+                    <i class="fa-solid ${category.icon}"></i>
+                    <span>${category.name}</span>
+                `;
+                
+                button.addEventListener('click', () => {
+                    activeCategory = category.id;
+                    renderCategories();
+                    renderProducts();
+                    
+                    const indicator = document.getElementById('items-indicator');
+                    indicator.textContent = `Mostrando: ${category.name}`;
+                });
+                
+                container.appendChild(button);
+            });
+        }
+
+        // Renderizar Cuadrícula de Productos
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = '';
+
+            const filteredProducts = activeCategory === 'todos' 
+                ? products 
+                : products.filter(p => p.category === activeCategory);
+
+            filteredProducts.forEach(product => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl border border-gray-100 p-3 sm:p-4 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between group";
+                
+                card.innerHTML = `
+                    <div>
+                        <!-- Contenedor de Imagen de Producto (SVG Ilustrado Adaptado) -->
+                        <div class="relative aspect-square w-full rounded-xl overflow-hidden bg-cream flex items-center justify-center text-rosegold group-hover:scale-102 transition-transform duration-300">
+                            <!-- Categoría de fondo -->
+                            <span class="absolute top-2 left-2 text-[9px] uppercase tracking-wider font-semibold text-rosegold bg-white px-2 py-0.5 rounded-full border border-rosegold-light/20 z-10">${product.category}</span>
+                            
+                            <!-- Icono SVG del producto -->
+                            <svg viewBox="0 0 100 100" class="w-2/3 h-2/3 text-rosegold opacity-80 group-hover:opacity-100 transition-opacity">
+                                ${product.svgIcon}
+                            </svg>
+                        </div>
+                        
+                        <!-- Información del Producto -->
+                        <div class="mt-3">
+                            <p class="text-[10px] text-gray-400 font-medium">${product.color}</p>
+                            <h3 class="font-semibold text-gray-800 text-xs sm:text-sm leading-tight mt-0.5 group-hover:text-rosegold transition-colors line-clamp-2 h-10">${product.name}</h3>
+                        </div>
+                    </div>
+
+                    <!-- Precios y Botón de Acción -->
+                    <div class="mt-4 pt-3 border-t border-gray-50">
+                        <div class="grid grid-cols-2 gap-2 mb-3 bg-stone-50/80 p-2 rounded-lg">
+                            <div class="text-left">
+                                <span class="block text-[8px] uppercase tracking-wider text-gray-400 font-bold">Menudeo</span>
+                                <span class="text-xs sm:text-sm font-semibold text-gray-700">$${product.retailPrice}.00</span>
+                            </div>
+                            <div class="text-left border-l border-gray-200 pl-2">
+                                <span class="block text-[8px] uppercase tracking-wider text-rosegold font-black">Mayoreo</span>
+                                <span class="text-xs sm:text-sm font-extrabold text-rosegold-dark">$${product.wholesalePrice}.00</span>
+                            </div>
+                        </div>
+
+                        <button onclick="addToCart(${product.id})" class="w-full bg-cream hover:bg-rose-gradient border border-rosegold/50 hover:border-transparent text-rosegold hover:text-white py-2 rounded-xl text-xs font-semibold transition-all duration-300 flex items-center justify-center gap-1.5 active:scale-95">
+                            <i class="fa-solid fa-cart-plus"></i>
+                            Agregar
+                        </button>
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // AGREGAR AL CARRITO
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.product.id === productId);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ product, quantity: 1 });
+            }
+
+            updateCartUI();
+            showToast(`¡Añadido: ${product.name}!`);
+        }
+
+        // Modificar cantidad en carrito
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.product.id === productId);
+            if (!item) return;
+
+            item.quantity += change;
+            if (item.quantity <= 0) {
+                // Eliminar si es 0 o menor
+                cart = cart.filter(item => item.product.id !== productId);
+            }
+            
+            updateCartUI();
+        }
+
+        // Obtener el total de piezas en el carrito
+        function getCartTotalQuantity() {
+            return cart.reduce((total, item) => total + item.quantity, 0);
+        }
+
+        // Determinar si aplica precio de Mayoreo (Basado en total de piezas en carrito)
+        function isWholesaleActive() {
+            return getCartTotalQuantity() >= wholesaleMinQuantity;
+        }
+
+        // ACTUALIZAR INTERFAZ DEL CARRITO
+        function updateCartUI() {
+            const cartCountElement = document.getElementById('cart-count');
+            const cartItemsList = document.getElementById('cart-items-list');
+            const progressContainer = document.getElementById('wholesale-progress-container');
+            
+            // Cantidades
+            const totalQty = getCartTotalQuantity();
+            cartCountElement.textContent = totalQty;
+            document.getElementById('cart-summary-qty').textContent = `${totalQty} piezas`;
+
+            // Determinar si aplica Mayoreo
+            const wholesaleApplied = isWholesaleActive();
+            const activePriceTierText = document.getElementById('cart-summary-tier');
+            
+            if (wholesaleApplied) {
+                activePriceTierText.textContent = "¡MAYOREO ACTIVADO! 🎉";
+                activePriceTierText.className = "font-extrabold text-green-600 animate-pulse";
+            } else {
+                activePriceTierText.textContent = "Menudeo";
+                activePriceTierText.className = "font-bold text-rosegold-dark";
+            }
+
+            // Barra de Progreso de Mayoreo
+            if (totalQty === 0) {
+                progressContainer.innerHTML = `
+                    <div class="text-center py-1">
+                        <p class="text-xs text-gray-500 font-medium">Tu carrito está vacío.</p>
+                        <p class="text-[10px] text-gray-400 mt-0.5">Agrega productos para cotizar tu compra.</p>
+                    </div>
+                `;
+            } else if (wholesaleApplied) {
+                progressContainer.innerHTML = `
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs font-semibold text-green-700">
+                            <span>¡Súper! Descuento de Mayoreo activado</span>
+                            <span>100%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
+                            <div class="bg-green-500 h-full w-full rounded-full"></div>
+                        </div>
+                        <p class="text-[9px] text-gray-500 text-center mt-1">¡Estás ahorrando al máximo en cada producto! 🛍️</p>
+                    </div>
+                `;
+            } else {
+                const remaining = wholesaleMinQuantity - totalQty;
+                const percent = Math.min((totalQty / wholesaleMinQuantity) * 100, 100);
+                progressContainer.innerHTML = `
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs font-medium text-gray-700">
+                            <span>Faltan <strong class="text-rosegold">${remaining} piezas</strong> para precio de Mayoreo</span>
+                            <span>${Math.round(percent)}%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
+                            <div class="bg-rose-gradient h-full rounded-full transition-all duration-300" style="width: ${percent}%"></div>
+                        </div>
+                        <p class="text-[9px] text-gray-400 mt-1">Lleva un mínimo de 6 artículos (pueden ser de categorías distintas).</p>
+                    </div>
+                `;
+            }
+
+            // Renderizar Lista de Artículos en Carrito
+            cartItemsList.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItemsList.innerHTML = `
+                    <div class="flex flex-col items-center justify-center py-12 text-center text-gray-400 space-y-3">
+                        <i class="fa-solid fa-cart-shopping text-4xl text-gray-200"></i>
+                        <p class="text-sm">No has agregado artículos todavía.</p>
+                        <button onclick="toggleCart(false)" class="text-xs bg-rosegold-light/40 hover:bg-rosegold-light text-rosegold-dark px-4 py-2 rounded-xl transition-colors">
+                            Explorar catálogo
+                        </button>
+                    </div>
+                `;
+                document.getElementById('cart-summary-total').textContent = "$0.00 MXN";
+                return;
+            }
+
+            let calculatedTotal = 0;
+
+            cart.forEach(item => {
+                const priceToApply = wholesaleApplied ? item.product.wholesalePrice : item.product.retailPrice;
+                const itemTotal = priceToApply * item.quantity;
+                calculatedTotal += itemTotal;
+
+                const cartItemRow = document.createElement('div');
+                cartItemRow.className = "flex items-center gap-3 p-3 bg-cream border border-rosegold-light/20 rounded-xl relative";
+
+                cartItemRow.innerHTML = `
+                    <!-- Miniatura SVG -->
+                    <div class="h-14 w-14 bg-white rounded-lg flex items-center justify-center border border-gray-100 flex-shrink-0 text-rosegold">
+                        <svg viewBox="0 0 100 100" class="w-4/5 h-4/5">
+                            ${item.product.svgIcon}
+                        </svg>
+                    </div>
+
+                    <!-- Info -->
+                    <div class="flex-1 min-w-0">
+                        <h4 class="text-xs font-bold text-gray-800 truncate">${item.product.name}</h4>
+                        <p class="text-[10px] text-gray-400">${item.product.color}</p>
+                        <div class="flex items-center gap-2 mt-1">
+                            <span class="text-xs font-semibold text-gray-700">$${priceToApply}.00</span>
+                            <span class="text-[9px] text-gray-400">c/u (${wholesaleApplied ? 'Mayoreo' : 'Menudeo'})</span>
+                        </div>
+                    </div>
+
+                    <!-- Controles de Cantidad -->
+                    <div class="flex flex-col items-end justify-between h-full gap-2">
+                        <button onclick="updateQuantity(${item.product.id}, -${item.quantity})" class="text-gray-400 hover:text-red-500 absolute top-2 right-2 p-1" title="Eliminar de carrito">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                        
+                        <div class="flex items-center border border-gray-200 rounded-lg bg-white overflow-hidden mt-4">
+                            <button onclick="updateQuantity(${item.product.id}, -1)" class="px-2 py-1 text-xs text-gray-500 hover:bg-gray-100 transition-colors">
+                                <i class="fa-solid fa-minus"></i>
+                            </button>
+                            <span class="px-3 py-1 text-xs font-bold text-gray-800 bg-stone-50">${item.quantity}</span>
+                            <button onclick="updateQuantity(${item.product.id}, 1)" class="px-2 py-1 text-xs text-gray-500 hover:bg-gray-100 transition-colors">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                cartItemsList.appendChild(cartItemRow);
+            });
+
+            document.getElementById('cart-summary-total').textContent = `$${calculatedTotal}.00 MXN`;
+        }
+
+        // ABRIR / CERRAR CARRITO
+        function toggleCart(open) {
+            const sidebar = document.getElementById('cart-sidebar');
+            const overlay = document.getElementById('cart-overlay');
+            const panel = document.getElementById('cart-panel');
+
+            if (open) {
+                sidebar.classList.remove('hidden');
+                setTimeout(() => {
+                    overlay.classList.add('opacity-100');
+                    panel.classList.remove('translate-x-full');
+                }, 10);
+            } else {
+                overlay.classList.remove('opacity-100');
+                panel.classList.add('translate-x-full');
+                setTimeout(() => {
+                    sidebar.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        // SISTEMA DE TOAST NOTIFICATION (Alternativo a alert())
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            
+            toastMsg.textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                hideToast();
+            }, 3000);
+        }
+
+        function hideToast() {
+            const toast = document.getElementById('toast-notification');
+            toast.classList.remove('translate-y-0', 'opacity-100');
+            toast.classList.add('translate-y-24', 'opacity-0');
+        }
+
+        // ENVIAR COMPRA / COTIZACIÓN POR WHATSAPP
+        function sendOrder() {
+            if (cart.length === 0) {
+                showToast("⚠️ El carrito está vacío. Agrega artículos primero.");
+                return;
+            }
+
+            const wholesaleApplied = isWholesaleActive();
+            const totalQty = getCartTotalQuantity();
+            let totalGeneral = 0;
+
+            // Formatear el listado de productos para el texto del mensaje
+            let listText = "";
+            cart.forEach((item, index) => {
+                const price = wholesaleApplied ? item.product.wholesalePrice : item.product.retailPrice;
+                const subtotal = price * item.quantity;
+                totalGeneral += subtotal;
+                
+                listText += `${index + 1}. *${item.product.name}* \n`;
+                listText += `   - Cantidad: ${item.quantity} pza(s) \n`;
+                listText += `   - Precio unitario: $${price}.00 (${wholesaleApplied ? 'Mayoreo' : 'Menudeo'})\n`;
+                listText += `   - Subtotal: $${subtotal}.00\n\n`;
+            });
+
+            // Mensaje final personalizado
+            const message = 
+`¡Hola M&M Mayoreo! 🌸
+Me gustaría realizar la siguiente cotización de pedido desde su sitio web:
+
+🛍️ *DETALLE DEL PEDIDO:*
+----------------------------------------
+${listText}----------------------------------------
+*RESUMEN:*
+- *Total de artículos:* ${totalQty} piezas
+- *Precio aplicado:* *${wholesaleApplied ? 'MAYOREO 🎉' : 'Menudeo'}*
+- *Total estimado:* *$${totalGeneral}.00 MXN*
+
+_Nota: Entiendo que esta es una solicitud y que validaremos método de pago y envío directo con un asesor._
+
+¡Quedo a la espera de su confirmación! ✨`;
+
+            // Codificar el texto para usar en un link
+            const encodedText = encodeURIComponent(message);
+            // Link de WhatsApp Business (puedes añadir un número de teléfono específico, ej. 521XXXXXXXXXX)
+            // Usamos un enlace directo para que abra la app con el texto prellenado
+            const whatsappUrl = `https://wa.me/?text=${encodedText}`;
+
+            // Abrir WhatsApp en una pestaña nueva
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
